@@ -69,3 +69,7 @@ NO_REPLAY = NO_REPLAY | {'read-patrol-bulletin'}
 
 OPERATIONS['submit-patrol-event'] = (patrol_routing.deliver, TEAM)
 OPERATIONS['close-trail-on-patrol'] = (patrol_routing.local_alert, TEAM)
+# 派岗是写操作：携带 Idempotency-Key 重试时回放同一结果，绝不重复派岗，
+# 因此刻意不加入 NO_REPLAY（NO_REPLAY 会丢弃幂等键）。
+OPERATIONS['assign-patrol-desk'] = (patrol_routing.assign_desk, TEAM)
+
